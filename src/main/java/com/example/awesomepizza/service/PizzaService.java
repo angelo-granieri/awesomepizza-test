@@ -4,19 +4,18 @@ import com.example.awesomepizza.model.Pizza;
 import com.example.awesomepizza.repository.pizza.PizzaRepository;
 import java.util.List;
 import java.util.Optional;
+
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class PizzaService {
 
     private final PizzaRepository pizzaRepository;
-
-    public PizzaService(PizzaRepository pizzaRepository) {
-        this.pizzaRepository = pizzaRepository;
-    }
 
     @Transactional
     public Pizza createPizza(Pizza pizza) {

@@ -4,6 +4,8 @@ import com.example.awesomepizza.model.Pizza;
 import com.example.awesomepizza.service.PizzaService;
 import jakarta.validation.Valid;
 import java.util.List;
+
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -11,13 +13,10 @@ import org.springframework.web.bind.annotation.*;
 @Slf4j
 @RestController
 @RequestMapping("/api/v1/pizzas")
+@RequiredArgsConstructor
 public class PizzaController {
 
     private final PizzaService pizzaService;
-
-    public PizzaController(PizzaService pizzaService) {
-        this.pizzaService = pizzaService;
-    }
 
     @PostMapping
     public ResponseEntity<Pizza> createPizza(@RequestBody @Valid Pizza pizza) {

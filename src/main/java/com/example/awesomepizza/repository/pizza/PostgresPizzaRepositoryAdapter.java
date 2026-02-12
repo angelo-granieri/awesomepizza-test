@@ -1,6 +1,9 @@
 package com.example.awesomepizza.repository.pizza;
 
 import com.example.awesomepizza.model.Pizza;
+
+import lombok.RequiredArgsConstructor;
+
 import java.util.List;
 import java.util.Optional;
 import org.springframework.context.annotation.Profile;
@@ -8,13 +11,10 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 @Profile("postgres")
+@RequiredArgsConstructor
 public class PostgresPizzaRepositoryAdapter implements PizzaRepository {
 
     private final SpringDataPizzaRepository springDataPizzaRepository;
-
-    public PostgresPizzaRepositoryAdapter(SpringDataPizzaRepository springDataPizzaRepository) {
-        this.springDataPizzaRepository = springDataPizzaRepository;
-    }
 
     @Override
     public Pizza save(Pizza pizza) {

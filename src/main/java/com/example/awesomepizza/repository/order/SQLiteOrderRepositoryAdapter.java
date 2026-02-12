@@ -2,6 +2,9 @@ package com.example.awesomepizza.repository.order;
 
 import com.example.awesomepizza.model.Order;
 import com.example.awesomepizza.model.OrderStatus;
+
+import lombok.RequiredArgsConstructor;
+
 import java.util.List;
 import java.util.Optional;
 import org.springframework.context.annotation.Profile;
@@ -9,15 +12,10 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 @Profile({"sqlite", "default"})
+@RequiredArgsConstructor
 public class SQLiteOrderRepositoryAdapter implements OrderRepository {
 
     private final SpringDataOrderRepository springDataOrderRepository;
-
-    public SQLiteOrderRepositoryAdapter(
-        SpringDataOrderRepository springDataOrderRepository
-    ) {
-        this.springDataOrderRepository = springDataOrderRepository;
-    }
 
     @Override
     public Order save(Order order) {
