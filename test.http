@@ -1,0 +1,137 @@
+### ==========================================
+### STEP 1: The Pizza Chef Sets the Menu
+### ==========================================
+
+### 1. Create Menu Item: Margherita
+POST http://localhost:8080/api/v1/pizzas
+Content-Type: application/json
+
+{
+  "name": "Margherita",
+  "dough": "Standard",
+  "ingredients": ["Tomato", "Mozzarella", "Basil"]
+}
+
+### 2. Create Menu Item: Diavola
+POST http://localhost:8080/api/v1/pizzas
+Content-Type: application/json
+
+{
+  "name": "Diavola",
+  "dough": "Thin",
+  "ingredients": ["Tomato", "Mozzarella", "Spicy Salami"]
+}
+
+### 3. View the Menu
+GET http://localhost:8080/api/v1/pizzas
+
+
+### ==========================================
+### STEP 2: The Customer Arrives (SKIP)
+### ==========================================
+
+### 4. Create a Customer Profile
+POST http://localhost:8080/api/v1/customers
+Content-Type: application/json
+
+{
+  "name": "Mario Rossi",
+  "email": "mario.rossi@example.com",
+  "address": "Via Roma 1, Rome",
+  "phoneNumber": "555-123456"
+}
+
+
+### ==========================================
+### STEP 3: Placing Orders
+### ==========================================
+
+### 5. Order from Menu (Auto-fill details)
+# Just providing the name "Margherita" (case-insensitive) will fetch dough/ingredients from the menu.
+POST http://localhost:8080/api/v1/orders
+Content-Type: application/json
+
+{
+  "pizzas": [
+    { "name": "Margherita" }
+  ]
+}
+
+### 6. Order Custom Pizza (Full definition)
+# "Magic Pizza" is not in the menu, so we must provide dough and ingredients.
+POST http://localhost:8080/api/v1/orders
+Content-Type: application/json
+
+{
+  "pizzas": [
+    {
+       "name": "Magic Pizza",
+       "dough": "Whole Wheat",
+       "ingredients": ["Tomato", "Mozzarella", "Mushrooms", "Truffle Oil"]
+    }
+  ]
+}
+
+### 7. Mixed Order (Menu Item + Custom Item)
+POST http://localhost:8080/api/v1/orders
+Content-Type: application/json
+
+{
+  "pizzas": [
+    { "name": "Diavola" }, 
+    { "name": "Kid's Pizza", "dough": "Standard", "ingredients": ["Mozzarella", "Wurstel"] }
+  ]
+}
+
+### 8. Invalid Order Test (Missing details for unknown pizza)
+# Should fail because "Unknown" is not in menu and no details provided.
+POST http://localhost:8080/api/v1/orders
+Content-Type: application/json
+
+{
+  "pizzas": [
+    { "name": "Unknown Pizza" }
+  ]
+}
+
+
+### ==========================================
+### STEP 4: The Kitchen (Pizza Chef)
+### ==========================================
+
+### 9. View All Pending Orders
+GET http://localhost:8080/api/v1/orders?status=PENDING
+
+### 10. Start Cooking an Order (Update Status)
+# Replace {id} with an actual ID from the previous response (e.g., 1)
+PATCH http://localhost:8080/api/v1/orders/1
+Content-Type: application/json
+
+{
+  "status": "IN_PROGRESS"
+}
+
+
+### ==========================================
+### STEP 5: Customer Tracking
+### ==========================================
+
+### 11. Track Order by ID
+# Replace {id} with the ID returned from the order creation
+GET http://localhost:8080/api/v1/orders/1
+
+### ==========================================
+### STEP 6: Order completed and customer checks out
+### ==========================================
+
+### 12. Mark Order as Completed
+# Replace {id} with an actual ID from the previous response (e.g., 3d467776-96ad-4566-a320-c247721869e5)
+PATCH http://localhost:8080/api/v1/orders/1
+Content-Type: application/json
+
+{
+  "status": "COMPLETED"
+}
+
+### 13. Customer checks order history
+GET http://localhost:8080/api/v1/orders/1
